@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "projectID": "3132e7f4-4f82-4c04-90b0-887d8ecf106d",
+  "kind": "tweak",
+  "displayName": "99999",
+  "language": "objc",
+  "deploymentTarget": "16.0",
+  "architectures": {
+    "roothide": [
+      "arm64e"
+    ],
+    "rootless": [
+      "arm64",
+      "arm64e"
+    ]
+  },
+  "configurations": {
+    "Debug": {
+      "optimization": "0",
+      "debugInfo": true,
+      "defines": {
+        "DEBUG": "1"
+      }
+    },
+    "Release": {
+      "optimization": "2",
+      "debugInfo": true
+    }
+  },
+  "products": [
+    {
+      "id": "tweak",
+      "type": "dylib",
+      "name": "99999",
+      "sources": [
+        "Sources/Tweak.m"
+      ],
+      "headerSearchPaths": [
+        "Sources"
+      ],
+      "objcARC": true,
+      "frameworks": [
+        "Foundation",
+        "UIKit",
+        "CoreGraphics"
+      ],
+      "libraries": [
+        "substrate"
+      ],
+      "extensionSupport": [
+        {
+          "extension": "wiki.qaq.apelin.dev.tweak",
+          "component": "substrate"
+        }
+      ]
+    },
+    {
+      "id": "prefs",
+      "type": "bundle",
+      "name": "TitleTagPrefs",
+      "sources": [
+        "Sources/TitleTagPrefs.m"
+      ],
+      "headerSearchPaths": [
+        "Sources"
+      ],
+      "objcARC": true,
+      "frameworks": [
+        "Foundation",
+        "UIKit",
+        "Preferences"
+      ],
+      "extensionSupport": [
+        {
+          "extension": "wiki.qaq.apelin.dev.preferences",
+          "component": "preferences"
+        }
+      ],
+      "resources": [
+        "Resources/Root.plist",
+        "Resources/icon.png",
+        "Resources/icon@2x.png",
+        "Resources/icon@3x.png"
+      ],
+      "infoPlist": "Resources/Info.plist"
+    }
+  ],
+  "build": {
+    "steps": [
+      {
+        "type": "compile",
+        "product": "tweak"
+      },
+      {
+        "type": "link",
+        "product": "tweak"
+      },
+      {
+        "type": "lipo",
+        "product": "tweak"
+      },
+      {
+        "type": "dsym",
+        "product": "tweak"
+      },
+      {
+        "type": "strip",
+        "product": "tweak",
+        "style": "non-global"
+      },
+      {
+        "type": "sign",
+        "product": "tweak",
+        "identity": "adhoc"
+      },
+      {
+        "type": "compile",
+        "product": "prefs"
+      },
+      {
+        "type": "link",
+        "product": "prefs"
+      },
+      {
+        "type": "bundle-resources",
+        "product": "prefs"
+      },
+      {
+        "type": "lipo",
+        "product": "prefs"
+      },
+      {
+        "type": "dsym",
+        "product": "prefs"
+      },
+      {
+        "type": "strip",
+        "product": "prefs",
+        "style": "non-global"
+      },
+      {
+        "type": "sign",
+        "product": "prefs",
+        "identity": "adhoc"
+      }
+    ]
+  },
+  "package": {
+    "id": "com.dachiyu.titletag",
+    "name": "TitleTag",
+    "version": "1.1.0",
+    "description": "Adds a small label with the app name above the title of the notification inside the Dynamic Island (NiceAperture). Font size and position are adjustable in Settings.",
+    "author": "dachiyu",
+    "section": "Tweaks",
+    "depends": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "layout": [
+      {
+        "path": "/Library/MobileSubstrate/DynamicLibraries/99999.dylib",
+        "product": "tweak"
+      },
+      {
+        "path": "/Library/PreferenceBundles/TitleTagPrefs.bundle",
+        "product": "prefs"
+      },
+      {
+        "path": "/Library/PreferenceLoader/Preferences/TitleTagPrefs.plist",
+        "file": "Resources/TitleTagPrefs.plist",
+        "mode": "0644"
+      }
+    ],
+    "tweakFilter": {
+      "dylib": "tweak",
+      "bundles": [
+        "com.apple.springboard",
+        "com.apple.MediaRemoteUI"
+      ]
+    }
+  },
+  "template": {
+    "extensionID": "wiki.qaq.apelin.dev.tweak",
+    "templateID": "objc-hook",
+    "version": "0.1.1",
+    "digest": "sha256:f7aa0129fcb88ba57ea493d55f34828fd0bc1a435e5a0e3145dedf16118d4dc6"
+  },
+  "environment": {
+    "toolchain": {
+      "id": "16a7cb73330e02589ef32bcd",
+      "digest": "sha256:e5a612366ef55da7eee1c7df90ec21e89b0fc22a315a71ef73bea55f9854b878"
+    },
+    "sdk": {
+      "id": "iphoneos17.4-8618351c",
+      "digest": "sha256:8618351cbc242b134f8f6a7585d7d689e29ab148be51f5fe24eb07c26cd67983"
+    }
+  }
+}

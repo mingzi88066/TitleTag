@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>title</key>
+	<string>TitleTag</string>
+	<key>items</key>
+	<array>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Island title tag</string>
+			<key>footerText</key>
+			<string>A small label with the app's name above the title of the notification inside the Dynamic Island.</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>label</key>
+			<string>Enabled</string>
+			<key>key</key>
+			<string>enabled</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>com.dachiyu.titletag</string>
+			<key>PostNotification</key>
+			<string>com.dachiyu.titletag/changed</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSEditTextCell</string>
+			<key>label</key>
+			<string>Font size</string>
+			<key>key</key>
+			<string>fontSize</string>
+			<key>default</key>
+			<string>11</string>
+			<key>defaults</key>
+			<string>com.dachiyu.titletag</string>
+			<key>PostNotification</key>
+			<string>com.dachiyu.titletag/changed</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSEditTextCell</string>
+			<key>label</key>
+			<string>Horizontal offset</string>
+			<key>key</key>
+			<string>offsetX</string>
+			<key>default</key>
+			<string>0</string>
+			<key>defaults</key>
+			<string>com.dachiyu.titletag</string>
+			<key>PostNotification</key>
+			<string>com.dachiyu.titletag/changed</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSEditTextCell</string>
+			<key>label</key>
+			<string>Vertical offset</string>
+			<key>key</key>
+			<string>offsetY</string>
+			<key>default</key>
+			<string>0</string>
+			<key>defaults</key>
+			<string>com.dachiyu.titletag</string>
+			<key>PostNotification</key>
+			<string>com.dachiyu.titletag/changed</string>
+		</dict>
+	</array>
+</dict>
+</plist>
